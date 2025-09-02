@@ -1,8 +1,8 @@
-
-'use client';
+"use client";
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { create } from 'zustand';
+import { Suspense } from "react";
 
 // Toast store (simple, a11y-friendly)
 const useToasts = create((set) => ({
@@ -127,6 +127,7 @@ export default function Page() {
   }
 
   return (
+    <Suspense fallback={<div className="p-6 text-sm text-gray-600">Loading…</div>}>
     <main className="space-y-6">
       <header className="space-y-2">
         <h1 className="text-2xl font-semibold">Tasks</h1>
@@ -223,5 +224,6 @@ export default function Page() {
         ))}
       </div>
     </main>
+    </Suspense>
   );
 }

@@ -1,0 +1,15 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;
+  --fg: 17 24 39;
+  --muted: 107 114 128;
+  --ring: 59 130 246;
+}
+html, body, #__next { height: 100%; }
+body { color: rgb(var(--fg)); background: rgb(var(--bg)); }
+input, button, textarea { outline: none; }
+button:focus, a:focus, input:focus, textarea:focus { outline: 2px solid rgb(var(--ring)); outline-offset: 2px; }
